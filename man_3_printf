@@ -1,0 +1,53 @@
+.TH _PRINTF 3 "April 2026" "Holberton School" "Custom C Library"
+.SH NAME
+_printf \- formatted output conversion
+.SH SYNOPSIS
+.B #include "main.h"
+.PP
+.B int _printf(const char *\fIformat\fR, ...);
+.SH DESCRIPTION
+The function \fB_printf()\fR produces output according to a \fIformat\fR string. It writes output to \fBstdout\fR, the standard output stream.
+.PP
+The format string is composed of zero or more directives: ordinary characters (not \fB%\fR), which are copied unchanged to the output stream; and conversion specifications, each of which results in fetching zero or more subsequent arguments.
+.PP
+Each conversion specification is introduced by the character \fB%\fR.
+.SS Conversion Specifiers
+.TP
+.B %c
+Prints a single character.
+.TP
+.B %s
+Prints a string of characters. If the string is NULL, \fB(null)\fR is printed.
+.TP
+.B %d, %i
+Prints a signed decimal integer.
+.TP
+.B %%
+Prints a literal percent sign. No argument is consumed.
+.SH RETURN VALUE
+On success, \fB_printf()\fR returns the number of characters printed (excluding the null byte used to end output to strings).
+.PP
+If \fIformat\fR is NULL, the function returns \fB-1\fR.
+.SH EXAMPLES
+.PP
+.RS
+_printf("Hello %s\\n", "World");
+.RE
+.PP
+Output: Hello World
+.PP
+.RS
+_printf("Char: %c\\n", 'A');
+.RE
+.PP
+Output: Char: A
+.PP
+.RS
+_printf("Number: %d\\n", 42);
+.RE
+.PP
+Output: Number: 42
+.SH SEE ALSO
+.BR printf (3)
+.SH AUTHORS
+Alraddadi Muhannad, Binaqeel Abdulmalik
